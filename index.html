@@ -3,22 +3,26 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScolaPro</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f3f6fc;color:#172554}
-header{background:#153b75;color:white;padding:25px;border-radius:0 0 20px 20px}
-header h1{margin:0}
-main{padding:20px;max-width:850px;margin:auto}
+body{margin:0;background:#f1f5fb;font-family:Arial;color:#172554}
+header{background:#153b75;color:white;padding:24px}
+main{max-width:850px;margin:auto;padding:18px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:white;padding:18px;border-radius:14px}
-.card span{font-size:27px}
-.card h3{margin-bottom:5px}
-.card p{color:#64748b;font-size:13px}
-.section{background:white;margin-top:20px;padding:20px;border-radius:14px}
-button{background:#1764c0;color:white;border:0;padding:13px;border-radius:8px}
-footer{text-align:center;padding:25px;color:#64748b}
+.card,.panel{background:white;padding:18px;border-radius:14px;margin-bottom:14px}
+.card{cursor:pointer;border:1px solid #e5eaf3}
+.card:active{background:#eaf2ff}
+.card span{font-size:25px}
+h2{font-size:21px}
+input,select{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+button{background:#1764c0;color:white;border:0;border-radius:8px;padding:12px 16px;cursor:pointer}
+.back{background:#64748b;margin-bottom:15px}
+.student{padding:12px;border-bottom:1px solid #e2e8f0}
+.delete{background:#dc2626;margin-left:8px;padding:7px}
+.hidden{display:none}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -27,22 +31,92 @@ footer{text-align:center;padding:25px;color:#64748b}
 <p>La gestion scolaire devient plus simple.</p>
 </header>
 <main>
+<section id="home">
 <h2>Bienvenue sur ScolaPro !</h2>
-<p>Votre espace de gestion scolaire.</p>
+<p>Que souhaitez-vous gérer aujourd'hui ?</p>
 <div class="grid">
-<div class="card"><span>👨‍🎓</span><h3>Élèves</h3><p>Gestion des inscriptions</p></div>
-<div class="card"><span>👩‍🏫</span><h3>Enseignants</h3><p>Gestion des professeurs</p></div>
-<div class="card"><span>📚</span><h3>Classes</h3><p>Organisation des classes</p></div>
-<div class="card"><span>📝</span><h3>Notes</h3><p>Suivi des résultats</p></div>
-<div class="card"><span>📅</span><h3>Absences</h3><p>Suivi des présences</p></div>
-<div class="card"><span>💰</span><h3>Paiements</h3><p>Gestion des frais scolaires</p></div>
+<div class="card" onclick="showStudents()"><span>👨‍🎓</span><h3>Élèves</h3><p>Gérer les inscriptions</p></div>
+<div class="card"><span>👩‍🏫</span><h3>Enseignants</h3><p>Professeurs</p></div>
+<div class="card"><span>📚</span><h3>Classes</h3><p>Organisation</p></div>
+<div class="card"><span>📝</span><h3>Notes</h3><p>Résultats</p></div>
+<div class="card"><span>📅</span><h3>Absences</h3><p>Présences</p></div>
+<div class="card"><span>💰</span><h3>Paiements</h3><p>Frais scolaires</p></div>
 </div>
-<div class="section">
-<h3>Votre établissement, mieux organisé</h3>
-<p>ScolaPro rassemble les outils essentiels pour simplifier le travail des écoles.</p>
-<button onclick="alert('Bienvenue dans ScolaPro !')">Découvrir ScolaPro</button>
+</section>
+
+<section id="studentsPage" class="hidden">
+<button class="back" onclick="goHome()">← Retour</button>
+<h2>👨‍🎓 Gestion des élèves</h2>
+<div class="panel">
+<h3>Ajouter un élève</h3>
+<form id="studentForm">
+<label>Nom</label>
+<input id="lastName" required placeholder="Nom de famille">
+<label>Prénom</label>
+<input id="firstName" required placeholder="Prénom">
+<label>Classe</label>
+<select id="className" required>
+<option value="">Choisir une classe</option>
+<option>CP</option><option>CE1</option><option>CE2</option>
+<option>CM1</option><option>CM2</option>
+<option>6e</option><option>5e</option><option>4e</option>
+<option>3e</option><option>2nde</option><option>1ère</option><option>Terminale</option>
+</select>
+<button type="submit">Enregistrer l'élève</button>
+</form>
 </div>
+<div class="panel">
+<h3>Liste des élèves</h3>
+<div id="studentList">Aucun élève enregistré.</div>
+</div>
+</section>
 </main>
-<footer>© 2026 ScolaPro - Tous droits réservés</footer>
+<script>
+let students=JSON.parse(localStorage.getItem("scolapro_students")||"[]");
+function showStudents(){
+document.getElementById("home").classList.add("hidden");
+document.getElementById("studentsPage").classList.remove("hidden");
+renderStudents();
+}
+function goHome(){
+document.getElementById("studentsPage").classList.add("hidden");
+document.getElementById("home").classList.remove("hidden");
+}
+function renderStudents(){
+let list=document.getElementById("studentList");
+if(!students.length){list.textContent="Aucun élève enregistré.";return;}
+list.innerHTML="";
+students.forEach((s,i)=>{
+let div=document.createElement("div");
+div.className="student";
+let name=document.createElement("strong");
+name.textContent=s.first+" "+s.last;
+let info=document.createElement("p");
+info.textContent="Classe : "+s.classe;
+let del=document.createElement("button");
+del.className="delete";
+del.textContent="Supprimer";
+del.onclick=()=>{students.splice(i,1);save();renderStudents();};
+div.append(name,info,del);
+list.appendChild(div);
+});
+}
+function save(){
+localStorage.setItem("scolapro_students",JSON.stringify(students));
+}
+document.getElementById("studentForm").addEventListener("submit",e=>{
+e.preventDefault();
+students.push({
+last:document.getElementById("lastName").value.trim(),
+first:document.getElementById("firstName").value.trim(),
+classe:document.getElementById("className").value
+});
+save();
+e.target.reset();
+renderStudents();
+alert("Élève enregistré !");
+});
+renderStudents();
+</script>
 </body>
 </html>
