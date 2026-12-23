@@ -3,368 +3,423 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ScolaPro - Gestion scolaire</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScolaPro | Gestion scolaire</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  color: #1e293b;
-}
-header {
-  background: #123b70;
-  color: white;
-  padding: 22px 16px;
-  text-align: center;
-}
-header h1 { margin: 0 0 7px; }
-header p { margin: 0; }
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 18px;
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 20px 10px;
-  text-align: center;
-  font-weight: bold;
-  border: 1px solid #dbe3ed;
-  cursor: pointer;
-}
-.card:active { background: #e0ecff; }
-.card span {
-  display: block;
-  font-size: 28px;
-  margin-bottom: 8px;
-}
-.panel {
-  display: none;
-  background: white;
-  margin-top: 18px;
-  padding: 18px;
-  border-radius: 12px;
-}
-.panel.active { display: block; }
-h2 { color: #123b70; }
-label {
-  display: block;
-  margin-top: 13px;
-  font-weight: bold;
-}
-input, select {
-  width: 100%;
-  padding: 12px;
-  margin-top: 6px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 16px;
-}
-button {
-  border: none;
-  padding: 12px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 15px;
-  margin-top: 14px;
-}
-.save {
-  background: #123b70;
-  color: white;
-  width: 100%;
-}
-.back {
-  background: #e2e8f0;
-  color: #1e293b;
-}
-.delete {
-  background: #dc2626;
-  color: white;
-  margin: 8px 0;
-}
-.person {
-  border: 1px solid #dbe3ed;
-  padding: 12px;
-  margin-top: 12px;
-  border-radius: 8px;
-  overflow-wrap: anywhere;
-}
-.empty { color: #64748b; }
-footer {
-  text-align: center;
-  padding: 22px;
-  color: #64748b;
-  font-size: 13px;
+:root{--blue:#153e75;--light:#eff5fc;--white:#fff;--text:#1e293b;--red:#dc2626;--green:#15803d}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:var(--text);font-family:Arial,sans-serif}
+header{background:var(--blue);color:white;padding:18px;text-align:center}
+header h1{margin:0 0 5px}
+header p{margin:0;font-size:14px}
+main{max-width:1050px;margin:auto;padding:15px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+nav button{background:white;color:var(--blue);border:1px solid #dbe3ed;font-weight:bold;padding:13px 5px;margin:0}
+nav button.active{background:var(--blue);color:white}
+.panel{display:none;background:white;border-radius:12px;padding:17px;margin-bottom:15px}
+.panel.active{display:block}
+h2{color:var(--blue);margin-top:0}
+h3{margin-top:22px}
+label{display:block;font-weight:bold;margin-top:12px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;margin-top:6px;font-size:15px;background:white}
+textarea{min-height:70px}
+button{border:0;border-radius:8px;padding:11px 14px;margin-top:12px;cursor:pointer;font-size:14px}
+.primary{background:var(--blue);color:white;width:100%}
+.secondary{background:#e2e8f0;color:#1e293b}
+.danger{background:var(--red);color:white}
+.success{background:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--light);padding:17px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:26px;color:var(--blue);margin-bottom:5px}
+.item{border:1px solid #dbe3ed;border-radius:9px;padding:12px;margin-top:10px;overflow-wrap:anywhere}
+.item p{margin:5px 0}
+.item button{margin-right:5px}
+.muted{color:#64748b;font-size:13px}
+.search{margin:15px 0}
+.tag{display:inline-block;padding:4px 8px;border-radius:6px;background:#e0ecff;color:#153e75;font-size:12px}
+footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
+hr{border:0;border-top:1px solid #e2e8f0;margin:20px 0}
+@media(min-width:650px){
+nav{grid-template-columns:repeat(5,1fr)}
+.grid{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>🎓 ScolaPro</h1>
-  <p>Plateforme de gestion scolaire</p>
+<h1>🎓 ScolaPro</h1>
+<p id="nomEtablissementEntete">Plateforme de gestion scolaire</p>
 </header>
 
 <main>
-  <h2>Tableau de bord</h2>
+<nav id="navigation">
+<button class="active" data-page="accueil">🏠 Accueil</button>
+<button data-page="eleves">👨‍🎓 Élèves</button>
+<button data-page="enseignants">👩‍🏫 Enseignants</button>
+<button data-page="classes">🏫 Classes</button>
+<button data-page="notes">📝 Notes</button>
+<button data-page="absences">📅 Absences</button>
+<button data-page="paiements">💰 Paiements</button>
+<button data-page="rapports">📊 Rapports</button>
+<button data-page="utilisateurs">👥 Utilisateurs</button>
+<button data-page="parametres">⚙️ Paramètres</button>
+</nav>
 
-  <div class="cards">
-    <div class="card" onclick="ouvrir('eleves')">
-      <span>👨‍🎓</span>Élèves
-    </div>
-    <div class="card" onclick="ouvrir('enseignants')">
-      <span>👩‍🏫</span>Enseignants
-    </div>
-    <div class="card" onclick="messageFuture('Classes')">
-      <span>🏫</span>Classes
-    </div>
-    <div class="card" onclick="messageFuture('Notes')">
-      <span>📝</span>Notes
-    </div>
-    <div class="card" onclick="messageFuture('Absences')">
-      <span>📅</span>Absences
-    </div>
-    <div class="card" onclick="messageFuture('Paiements')">
-      <span>💰</span>Paiements
-    </div>
-  </div>
+<section id="accueil" class="panel active">
+<h2>Tableau de bord</h2>
+<p id="bienvenue">Bienvenue dans ScolaPro.</p>
+<div class="grid">
+<div class="stat"><strong id="statEleves">0</strong>Élèves</div>
+<div class="stat"><strong id="statEnseignants">0</strong>Enseignants</div>
+<div class="stat"><strong id="statClasses">0</strong>Classes</div>
+<div class="stat"><strong id="statAbsences">0</strong>Absences</div>
+<div class="stat"><strong id="statNotes">0</strong>Notes saisies</div>
+<div class="stat"><strong id="statPaiements">0</strong>Paiements</div>
+<div class="stat"><strong id="statRecettes">0</strong>FCFA encaissés</div>
+<div class="stat"><strong id="statSoldes">0</strong>FCFA restant dû</div>
+</div>
+<h3>Bienvenue dans votre espace scolaire</h3>
+<p>Utilisez les rubriques pour gérer les activités de votre établissement.</p>
+</section>
 
-  <section id="eleves" class="panel">
-    <h2>👨‍🎓 Gestion des élèves</h2>
+<section id="eleves" class="panel">
+<h2>Gestion des élèves</h2>
+<form id="formEleve">
+<input type="hidden" id="eleveId">
+<label>Nom</label><input id="nomEleve" required>
+<label>Prénom</label><input id="prenomEleve" required>
+<label>Date de naissance</label><input id="naissanceEleve" type="date">
+<label>Sexe</label>
+<select id="sexeEleve"><option value="">Non précisé</option><option>Féminin</option><option>Masculin</option></select>
+<label>Classe</label><select id="classeEleve"></select>
+<label>Nom du parent ou tuteur</label><input id="parentEleve">
+<label>Téléphone du parent</label><input id="telephoneParent">
+<button class="primary">Enregistrer l'élève</button>
+<button type="button" class="secondary" onclick="resetForm('formEleve')">Annuler</button>
+</form>
+<input class="search" id="rechercheEleve" placeholder="Rechercher un élève...">
+<div id="listeEleves"></div>
+</section>
 
-    <form id="formEleve">
-      <label for="nomEleve">Nom</label>
-      <input id="nomEleve" required>
+<section id="enseignants" class="panel">
+<h2>Gestion des enseignants</h2>
+<form id="formEnseignant">
+<input type="hidden" id="enseignantId">
+<label>Nom</label><input id="nomEnseignant" required>
+<label>Prénom</label><input id="prenomEnseignant" required>
+<label>Téléphone</label><input id="telephoneEnseignant" type="tel">
+<label>Adresse e-mail</label><input id="emailEnseignant" type="email">
+<label>Matière enseignée</label>
+<select id="matiereEnseignant" required>
+<option value="">Choisir</option>
+<option>Français</option><option>Mathématiques</option><option>Anglais</option>
+<option>Histoire-Géographie</option><option>Sciences physiques</option>
+<option>SVT</option><option>Philosophie</option><option>Informatique</option>
+<option>EPS</option><option>Autre</option>
+</select>
+<button class="primary">Enregistrer l'enseignant</button>
+<button type="button" class="secondary" onclick="resetForm('formEnseignant')">Annuler</button>
+</form>
+<input class="search" id="rechercheEnseignant" placeholder="Rechercher un enseignant...">
+<div id="listeEnseignants"></div>
+</section>
 
-      <label for="prenomEleve">Prénom</label>
-      <input id="prenomEleve" required>
+<section id="classes" class="panel">
+<h2>Gestion des classes</h2>
+<form id="formClasse">
+<input type="hidden" id="classeId">
+<label>Nom de la classe</label><input id="nomClasse" placeholder="Exemple : 6e A" required>
+<label>Niveau</label>
+<select id="niveauClasse" required>
+<option value="">Choisir un niveau</option>
+<option>CP</option><option>CE1</option><option>CE2</option>
+<option>CM1</option><option>CM2</option><option>6e</option>
+<option>5e</option><option>4e</option><option>3e</option>
+<option>2nde</option><option>1ère</option><option>Terminale</option>
+</select>
+<label>Enseignant responsable</label><select id="responsableClasse"></select>
+<button class="primary">Enregistrer la classe</button>
+<button type="button" class="secondary" onclick="resetForm('formClasse')">Annuler</button>
+</form>
+<div id="listeClasses"></div>
+</section>
 
-      <label for="classeEleve">Classe</label>
-      <select id="classeEleve" required>
-        <option value="">Choisir une classe</option>
-        <option>CP</option>
-        <option>CE1</option>
-        <option>CE2</option>
-        <option>CM1</option>
-        <option>CM2</option>
-        <option>6e</option>
-        <option>5e</option>
-        <option>4e</option>
-        <option>3e</option>
-        <option>2nde</option>
-        <option>1ère</option>
-        <option>Terminale</option>
-      </select>
+<section id="notes" class="panel">
+<h2>Notes et résultats</h2>
+<form id="formNote">
+<label>Élève</label><select id="eleveNote" required></select>
+<label>Matière</label><input id="matiereNote" required>
+<label>Enseignant</label><select id="enseignantNote"></select>
+<label>Note sur 20</label><input id="valeurNote" type="number" min="0" max="20" step="0.25" required>
+<label>Coefficient</label><input id="coefficientNote" type="number" min="1" value="1" required>
+<label>Date</label><input id="dateNote" type="date" required>
+<button class="primary">Enregistrer la note</button>
+</form>
+<h3>Bulletin et moyennes</h3>
+<label>Choisir un élève</label><select id="bulletinEleve"></select>
+<button class="secondary" onclick="afficherBulletin()">Consulter le bulletin</button>
+<div id="resultatBulletin"></div>
+<h3>Historique des notes</h3>
+<div id="listeNotes"></div>
+</section>
 
-      <button class="save" type="submit">Enregistrer l'élève</button>
-    </form>
+<section id="absences" class="panel">
+<h2>Suivi des absences</h2>
+<form id="formAbsence">
+<label>Élève</label><select id="eleveAbsence" required></select>
+<label>Date</label><input id="dateAbsence" type="date" required>
+<label>Motif</label><textarea id="motifAbsence"></textarea>
+<label>Statut</label>
+<select id="statutAbsence"><option>Non justifiée</option><option>Justifiée</option></select>
+<button class="primary">Enregistrer l'absence</button>
+</form>
+<div id="listeAbsences"></div>
+</section>
 
-    <h3>Liste des élèves</h3>
-    <div id="listeEleves"></div>
-    <button class="back" onclick="accueil()">Retour à l'accueil</button>
-  </section>
+<section id="paiements" class="panel">
+<h2>Frais scolaires et paiements</h2>
+<form id="formPaiement">
+<label>Élève</label><select id="elevePaiement" required></select>
+<label>Frais scolaires prévus (FCFA)</label><input id="fraisPaiement" type="number" min="0" required>
+<label>Montant versé (FCFA)</label><input id="montantPaiement" type="number" min="0" required>
+<label>Date</label><input id="datePaiement" type="date" required>
+<label>Motif</label><input id="motifPaiement" placeholder="Inscription, scolarité...">
+<button class="primary">Enregistrer le paiement</button>
+</form>
+<div id="listePaiements"></div>
+</section>
 
-  <section id="enseignants" class="panel">
-    <h2>👩‍🏫 Gestion des enseignants</h2>
+<section id="rapports" class="panel">
+<h2>Rapports et statistiques</h2>
+<div class="grid">
+<div class="stat"><strong id="rapportEleves">0</strong>Élèves inscrits</div>
+<div class="stat"><strong id="rapportEnseignants">0</strong>Enseignants</div>
+<div class="stat"><strong id="rapportRecettes">0</strong>Recettes (FCFA)</div>
+<div class="stat"><strong id="rapportRestant">0</strong>Restant dû (FCFA)</div>
+</div>
+<h3>Effectifs par classe</h3>
+<div id="rapportClasses"></div>
+<button class="primary" onclick="window.print()">Imprimer les rapports</button>
+</section>
 
-    <form id="formEnseignant">
-      <label for="nomEnseignant">Nom</label>
-      <input id="nomEnseignant" required>
+<section id="utilisateurs" class="panel">
+<h2>Profils utilisateurs – démonstration</h2>
+<p class="muted">Cette rubrique sert à préparer les différents profils de l'application. Elle ne constitue pas encore une authentification sécurisée.</p>
+<form id="formUtilisateur">
+<label>Nom</label><input id="nomUtilisateur" required>
+<label>Profil</label>
+<select id="roleUtilisateur"><option>Administrateur</option><option>Direction</option><option>Enseignant</option><option>Comptabilité</option></select>
+<button class="primary">Ajouter un profil</button>
+</form>
+<div id="listeUtilisateurs"></div>
+</section>
 
-      <label for="prenomEnseignant">Prénom</label>
-      <input id="prenomEnseignant" required>
-
-      <label for="telephoneEnseignant">Numéro de téléphone</label>
-      <input
-        id="telephoneEnseignant"
-        type="tel"
-        placeholder="Exemple : 077 00 00 00"
-        required
-      >
-
-      <label for="matiereEnseignant">Matière enseignée</label>
-      <select id="matiereEnseignant" required>
-        <option value="">Choisir une matière</option>
-        <option>Français</option>
-        <option>Mathématiques</option>
-        <option>Anglais</option>
-        <option>Histoire-Géographie</option>
-        <option>Sciences physiques</option>
-        <option>SVT</option>
-        <option>Philosophie</option>
-        <option>Informatique</option>
-        <option>Éducation physique et sportive</option>
-        <option>Autre</option>
-      </select>
-
-      <button class="save" type="submit">Enregistrer l'enseignant</button>
-    </form>
-
-    <h3>Liste des enseignants</h3>
-    <div id="listeEnseignants"></div>
-    <button class="back" onclick="accueil()">Retour à l'accueil</button>
-  </section>
+<section id="parametres" class="panel">
+<h2>Paramètres de l'établissement</h2>
+<form id="formParametres">
+<label>Nom de l'établissement</label><input id="nomEtablissement" required>
+<label>Année scolaire</label><input id="anneeScolaire" placeholder="2026-2027" required>
+<label>Adresse</label><input id="adresseEtablissement">
+<label>Téléphone</label><input id="telephoneEtablissement">
+<label>Devise</label><select id="devise"><option>FCFA</option></select>
+<button class="primary">Enregistrer les paramètres</button>
+</form>
+<hr>
+<h3>Sauvegarde des données</h3>
+<button class="success" onclick="exporterDonnees()">Télécharger une sauvegarde</button>
+<label>Restaurer une sauvegarde</label>
+<input type="file" id="fichierSauvegarde" accept=".json,application/json">
+<button class="secondary" onclick="restaurerDonnees()">Restaurer les données</button>
+<p class="muted">Conserve tes sauvegardes dans un endroit sûr.</p>
+</section>
 </main>
 
-<footer>
-  ScolaPro – Gestion scolaire simplifiée
-</footer>
+<footer>ScolaPro – Votre établissement, mieux organisé.</footer>
 
 <script>
-function lireDonnees(cle) {
-  try {
-    const donnees = JSON.parse(localStorage.getItem(cle) || "[]");
-    return Array.isArray(donnees) ? donnees : [];
-  } catch (e) {
-    return [];
-  }
+const cles={
+eleves:"scolapro_students",
+enseignants:"scolapro_teachers",
+classes:"scolapro_classes",
+notes:"scolapro_grades",
+absences:"scolapro_absences",
+paiements:"scolapro_payments",
+utilisateurs:"scolapro_users",
+parametres:"scolapro_settings"
+};
+
+function lire(cle){
+try{
+const d=JSON.parse(localStorage.getItem(cle)||"[]");
+return Array.isArray(d)?d:[];
+}catch(e){return [];}
+}
+let eleves=lire(cles.eleves);
+let enseignants=lire(cles.enseignants);
+let classes=lire(cles.classes);
+let notes=lire(cles.notes);
+let absences=lire(cles.absences);
+let paiements=lire(cles.paiements);
+let utilisateurs=lire(cles.utilisateurs);
+let parametres={nom:"Mon établissement",annee:"2026-2027",adresse:"",telephone:"",...(JSON.parse(localStorage.getItem(cles.parametres)||"{}"))};
+
+function sauvegarder(){
+localStorage.setItem(cles.eleves,JSON.stringify(eleves));
+localStorage.setItem(cles.enseignants,JSON.stringify(enseignants));
+localStorage.setItem(cles.classes,JSON.stringify(classes));
+localStorage.setItem(cles.notes,JSON.stringify(notes));
+localStorage.setItem(cles.absences,JSON.stringify(absences));
+localStorage.setItem(cles.paiements,JSON.stringify(paiements));
+localStorage.setItem(cles.utilisateurs,JSON.stringify(utilisateurs));
+localStorage.setItem(cles.parametres,JSON.stringify(parametres));
 }
 
-let eleves = lireDonnees("scolapro_students");
-let enseignants = lireDonnees("scolapro_teachers");
-
-function sauvegarder() {
-  localStorage.setItem("scolapro_students", JSON.stringify(eleves));
-  localStorage.setItem("scolapro_teachers", JSON.stringify(enseignants));
+function resetForm(id){
+document.getElementById(id).reset();
+const hidden=document.querySelector("#"+id+" input[type=hidden]");
+if(hidden)hidden.value="";
 }
 
-function ouvrir(id) {
-  document.querySelectorAll(".panel").forEach(p => {
-    p.classList.remove("active");
-  });
-  document.getElementById(id).classList.add("active");
+function ouvrir(page){
+document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+actualiser();
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>ouvrir(b.dataset.page)));
+
+function option(select,texte,valeur){
+let o=document.createElement("option");o.textContent=texte;o.value=valeur;select.appendChild(o);
+}
+function remplir(id,liste,format){
+let s=document.getElementById(id);s.innerHTML="";option(s,"Choisir...","");
+liste.forEach((x,i)=>option(s,format(x),String(i)));
+}
+function nomEleve(e){return e.nom+" "+e.prenom}
+function nomEnseignant(e){return e.nom+" "+e.prenom}
+
+function afficher(id,liste,texte,supprimer,modifier){
+let zone=document.getElementById(id);zone.innerHTML="";
+if(!liste.length){zone.textContent="Aucun enregistrement.";zone.className="muted";return;}
+zone.className="";
+liste.forEach((d,i)=>{
+let div=document.createElement("div");div.className="item";
+let p=document.createElement("p");p.textContent=texte(d);div.appendChild(p);
+if(modifier){
+let edit=document.createElement("button");edit.className="secondary";edit.textContent="Modifier";
+edit.addEventListener("click",()=>modifier(d,i));div.appendChild(edit);
+}
+let del=document.createElement("button");del.className="danger";del.textContent="Supprimer";
+del.addEventListener("click",()=>{
+if(confirm("Confirmer la suppression ?")){supprimer(i);sauvegarder();actualiser();}
+});
+div.appendChild(del);zone.appendChild(div);
+});
 }
 
-function accueil() {
-  document.querySelectorAll(".panel").forEach(p => {
-    p.classList.remove("active");
-  });
+function actualiser(){
+document.getElementById("statEleves").textContent=eleves.length;
+document.getElementById("statEnseignants").textContent=enseignants.length;
+document.getElementById("statClasses").textContent=classes.length;
+document.getElementById("statAbsences").textContent=absences.length;
+document.getElementById("statNotes").textContent=notes.length;
+document.getElementById("statPaiements").textContent=paiements.length;
+
+let recettes=paiements.reduce((s,p)=>s+Number(p.montant||0),0);
+let dus=paiements.reduce((s,p)=>s+Math.max(0,Number(p.frais||0)-Number(p.montant||0)),0);
+document.getElementById("statRecettes").textContent=recettes.toLocaleString("fr-FR");
+document.getElementById("statSoldes").textContent=dus.toLocaleString("fr-FR");
+
+remplir("classeEleve",classes,c=>c.nom);
+remplir("responsableClasse",enseignants,nomEnseignant);
+["eleveNote","eleveAbsence","elevePaiement","bulletinEleve"].forEach(id=>remplir(id,eleves,nomEleve));
+remplir("enseignantNote",enseignants,nomEnseignant);
+
+afficher("listeEleves",eleves,e=>nomEleve(e)+" – "+(e.classe||"Classe non définie")+" – Parent : "+(e.parent||"Non renseigné"),i=>eleves.splice(i,1),modifierEleve);
+afficher("listeEnseignants",enseignants,e=>nomEnseignant(e)+" – "+(e.telephone||"Sans téléphone")+" – "+e.matiere,i=>enseignants.splice(i,1),modifierEnseignant);
+afficher("listeClasses",classes,c=>c.nom+" – "+c.niveau+" – Responsable : "+(c.responsable||"Non attribué"),i=>classes.splice(i,1),modifierClasse);
+afficher("listeNotes",notes,n=>n.eleve+" – "+n.matiere+" : "+n.valeur+"/20 – Coef. "+n.coefficient+" – "+n.date,i=>notes.splice(i,1));
+afficher("listeAbsences",absences,a=>a.eleve+" – "+a.date+" – "+a.statut+" – "+(a.motif||"Sans motif"),i=>absences.splice(i,1));
+afficher("listePaiements",paiements,p=>p.eleve+" – Versé : "+Number(p.montant).toLocaleString("fr-FR")+" FCFA – Frais : "+Number(p.frais).toLocaleString("fr-FR")+" FCFA – Solde : "+Math.max(0,p.frais-p.montant).toLocaleString("fr-FR")+" FCFA",i=>paiements.splice(i,1));
+afficher("listeUtilisateurs",utilisateurs,u=>u.nom+" – Profil : "+u.role,i=>utilisateurs.splice(i,1));
+
+document.getElementById("rapportEleves").textContent=eleves.length;
+document.getElementById("rapportEnseignants").textContent=enseignants.length;
+document.getElementById("rapportRecettes").textContent=recettes.toLocaleString("fr-FR");
+document.getElementById("rapportRestant").textContent=dus.toLocaleString("fr-FR");
+
+let rapport=document.getElementById("rapportClasses");rapport.innerHTML="";
+classes.forEach(c=>{
+let n=eleves.filter(e=>e.classe===c.nom).length;
+let p=document.createElement("p");p.textContent=c.nom+" : "+n+" élève(s)";rapport.appendChild(p);
+});
+document.getElementById("nomEtablissementEntete").textContent=parametres.nom;
+document.getElementById("bienvenue").textContent=parametres.nom+" – Année scolaire "+parametres.annee;
 }
 
-function messageFuture(nom) {
-  alert("La rubrique " + nom + " sera bientôt disponible dans ScolaPro.");
+function modifierEleve(e,i){
+document.getElementById("eleveId").value=i;
+document.getElementById("nomEleve").value=e.nom;
+document.getElementById("prenomEleve").value=e.prenom;
+document.getElementById("naissanceEleve").value=e.naissance||"";
+document.getElementById("sexeEleve").value=e.sexe||"";
+document.getElementById("classeEleve").value=e.classe||"";
+document.getElementById("parentEleve").value=e.parent||"";
+document.getElementById("telephoneParent").value=e.telephone||"";
+ouvrir("eleves");
+}
+function modifierEnseignant(e,i){
+document.getElementById("enseignantId").value=i;
+document.getElementById("nomEnseignant").value=e.nom;
+document.getElementById("prenomEnseignant").value=e.prenom;
+document.getElementById("telephoneEnseignant").value=e.telephone||"";
+document.getElementById("emailEnseignant").value=e.email||"";
+document.getElementById("matiereEnseignant").value=e.matiere;
+ouvrir("enseignants");
+}
+function modifierClasse(c,i){
+document.getElementById("classeId").value=i;
+document.getElementById("nomClasse").value=c.nom;
+document.getElementById("niveauClasse").value=c.niveau;
+ouvrir("classes");
 }
 
-document.getElementById("formEleve").addEventListener("submit", function(e) {
-  e.preventDefault();
+document.getElementById("formEleve").addEventListener("submit",e=>{
+e.preventDefault();
+let i=document.getElementById("eleveId").value;
+let d={nom:nomEleveForm(),prenom:val("prenomEleve"),naissance:val("naissanceEleve"),sexe:val("sexeEleve"),classe:val("classeEleve"),parent:val("parentEleve"),telephone:val("telephoneParent")};
+if(i==="")eleves.push(d);else eleves[Number(i)]=d;
+sauvegarder();resetForm("formEleve");actualiser();alert("Élève enregistré !");
+});
+function nomEleveForm(){return val("nomEleve").trim()}
+function val(id){return document.getElementById(id).value}
 
-  eleves.push({
-    nom: document.getElementById("nomEleve").value.trim(),
-    prenom: document.getElementById("prenomEleve").value.trim(),
-    classe: document.getElementById("classeEleve").value
-  });
-
-  sauvegarder();
-  this.reset();
-  afficherEleves();
-  alert("Élève enregistré avec succès !");
+document.getElementById("formEnseignant").addEventListener("submit",e=>{
+e.preventDefault();
+let i=val("enseignantId");
+let d={nom:val("nomEnseignant").trim(),prenom:val("prenomEnseignant").trim(),telephone:val("telephoneEnseignant"),email:val("emailEnseignant"),matiere:val("matiereEnseignant")};
+if(i==="")enseignants.push(d);else enseignants[Number(i)]=d;
+sauvegarder();resetForm("formEnseignant");actualiser();alert("Enseignant enregistré !");
 });
 
-function afficherEleves() {
-  const liste = document.getElementById("listeEleves");
-  liste.innerHTML = "";
-
-  if (eleves.length === 0) {
-    liste.textContent = "Aucun élève enregistré pour le moment.";
-    liste.className = "empty";
-    return;
-  }
-
-  liste.className = "";
-
-  eleves.forEach((eleve, index) => {
-    const bloc = document.createElement("div");
-    bloc.className = "person";
-
-    const infos = document.createElement("p");
-    infos.textContent =
-      eleve.nom + " " + eleve.prenom + " – Classe : " + eleve.classe;
-
-    const bouton = document.createElement("button");
-    bouton.className = "delete";
-    bouton.textContent = "Supprimer l'élève";
-    bouton.addEventListener("click", () => supprimerEleve(index));
-
-    bloc.append(infos, bouton);
-    liste.appendChild(bloc);
-  });
-}
-
-function supprimerEleve(index) {
-  if (confirm("Veux-tu vraiment supprimer cet élève ?")) {
-    eleves.splice(index, 1);
-    sauvegarder();
-    afficherEleves();
-  }
-}
-
-document.getElementById("formEnseignant").addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  enseignants.push({
-    nom: document.getElementById("nomEnseignant").value.trim(),
-    prenom: document.getElementById("prenomEnseignant").value.trim(),
-    telephone: document.getElementById("telephoneEnseignant").value.trim(),
-    matiere: document.getElementById("matiereEnseignant").value
-  });
-
-  sauvegarder();
-  this.reset();
-  afficherEnseignants();
-  alert("Enseignant enregistré avec succès !");
+document.getElementById("formClasse").addEventListener("submit",e=>{
+e.preventDefault();
+let i=val("classeId"),r=val("responsableClasse");
+let responsable=r===""?"Non attribué":nomEnseignant(enseignants[Number(r)]);
+let d={nom:val("nomClasse").trim(),niveau:val("niveauClasse"),responsable};
+if(i==="")classes.push(d);else classes[Number(i)]=d;
+sauvegarder();resetForm("formClasse");actualiser();alert("Classe enregistrée !");
 });
 
-function afficherEnseignants() {
-  const liste = document.getElementById("listeEnseignants");
-  liste.innerHTML = "";
+document.getElementById("formNote").addEventListener("submit",e=>{
+e.preventDefault();
+let r=val("eleveNote");if(r===""){alert("Choisir un élève.");return;}
+let el=eleves[Number(r)],ens=val("enseignantNote");
+notes.push({eleve:nomEleve(el),matiere:val("matiereNote"),enseignant:ens===""?"":nomEnseignant(enseignants[Number(ens)]),valeur:Number(val("valeurNote")),coefficient:Number(val("coefficientNote")),date:val("dateNote")});
+sauvegarder();e.target.reset();actualiser();alert("Note enregistrée !");
+});
 
-  if (enseignants.length === 0) {
-    liste.textContent = "Aucun enseignant enregistré pour le moment.";
-    liste.className = "empty";
-    return;
-  }
-
-  liste.className = "";
-
-  enseignants.forEach((enseignant, index) => {
-    const bloc = document.createElement("div");
-    bloc.className = "person";
-
-    const infos = document.createElement("p");
-    infos.textContent =
-      enseignant.nom + " " + enseignant.prenom +
-      " – Téléphone : " + enseignant.telephone +
-      " – Matière : " + enseignant.matiere;
-
-    const bouton = document.createElement("button");
-    bouton.className = "delete";
-    bouton.textContent = "Supprimer l'enseignant";
-    bouton.addEventListener("click", () => supprimerEnseignant(index));
-
-    bloc.append(infos, bouton);
-    liste.appendChild(bloc);
-  });
-}
-
-function supprimerEnseignant(index) {
-  if (confirm("Veux-tu vraiment supprimer cet enseignant ?")) {
-    enseignants.splice(index, 1);
-    sauvegarder();
-    afficherEnseignants();
-  }
-}
-
-afficherEleves();
-afficherEnseignants();
-</script>
-
-</body>
-</html>
+function afficherBulletin(){
+let i=val("bulletinEleve");
+if(i===""){alert("Choisir un élève.");return;}
