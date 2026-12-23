@@ -3,120 +3,368 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ScolaPro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScolaPro - Gestion scolaire</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f1f5fb;font-family:Arial;color:#172554}
-header{background:#153b75;color:white;padding:24px}
-main{max-width:850px;margin:auto;padding:18px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card,.panel{background:white;padding:18px;border-radius:14px;margin-bottom:14px}
-.card{cursor:pointer;border:1px solid #e5eaf3}
-.card:active{background:#eaf2ff}
-.card span{font-size:25px}
-h2{font-size:21px}
-input,select{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
-button{background:#1764c0;color:white;border:0;border-radius:8px;padding:12px 16px;cursor:pointer}
-.back{background:#64748b;margin-bottom:15px}
-.student{padding:12px;border-bottom:1px solid #e2e8f0}
-.delete{background:#dc2626;margin-left:8px;padding:7px}
-.hidden{display:none}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+header {
+  background: #123b70;
+  color: white;
+  padding: 22px 16px;
+  text-align: center;
+}
+header h1 { margin: 0 0 7px; }
+header p { margin: 0; }
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 10px;
+  text-align: center;
+  font-weight: bold;
+  border: 1px solid #dbe3ed;
+  cursor: pointer;
+}
+.card:active { background: #e0ecff; }
+.card span {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+.panel {
+  display: none;
+  background: white;
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 12px;
+}
+.panel.active { display: block; }
+h2 { color: #123b70; }
+label {
+  display: block;
+  margin-top: 13px;
+  font-weight: bold;
+}
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  border: none;
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-top: 14px;
+}
+.save {
+  background: #123b70;
+  color: white;
+  width: 100%;
+}
+.back {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+.delete {
+  background: #dc2626;
+  color: white;
+  margin: 8px 0;
+}
+.person {
+  border: 1px solid #dbe3ed;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.empty { color: #64748b; }
+footer {
+  text-align: center;
+  padding: 22px;
+  color: #64748b;
+  font-size: 13px;
+}
 </style>
 </head>
 <body>
-<header>
-<h1>🎓 ScolaPro</h1>
-<p>La gestion scolaire devient plus simple.</p>
-</header>
-<main>
-<section id="home">
-<h2>Bienvenue sur ScolaPro !</h2>
-<p>Que souhaitez-vous gérer aujourd'hui ?</p>
-<div class="grid">
-<div class="card" onclick="showStudents()"><span>👨‍🎓</span><h3>Élèves</h3><p>Gérer les inscriptions</p></div>
-<div class="card"><span>👩‍🏫</span><h3>Enseignants</h3><p>Professeurs</p></div>
-<div class="card"><span>📚</span><h3>Classes</h3><p>Organisation</p></div>
-<div class="card"><span>📝</span><h3>Notes</h3><p>Résultats</p></div>
-<div class="card"><span>📅</span><h3>Absences</h3><p>Présences</p></div>
-<div class="card"><span>💰</span><h3>Paiements</h3><p>Frais scolaires</p></div>
-</div>
-</section>
 
-<section id="studentsPage" class="hidden">
-<button class="back" onclick="goHome()">← Retour</button>
-<h2>👨‍🎓 Gestion des élèves</h2>
-<div class="panel">
-<h3>Ajouter un élève</h3>
-<form id="studentForm">
-<label>Nom</label>
-<input id="lastName" required placeholder="Nom de famille">
-<label>Prénom</label>
-<input id="firstName" required placeholder="Prénom">
-<label>Classe</label>
-<select id="className" required>
-<option value="">Choisir une classe</option>
-<option>CP</option><option>CE1</option><option>CE2</option>
-<option>CM1</option><option>CM2</option>
-<option>6e</option><option>5e</option><option>4e</option>
-<option>3e</option><option>2nde</option><option>1ère</option><option>Terminale</option>
-</select>
-<button type="submit">Enregistrer l'élève</button>
-</form>
-</div>
-<div class="panel">
-<h3>Liste des élèves</h3>
-<div id="studentList">Aucun élève enregistré.</div>
-</div>
-</section>
+<header>
+  <h1>🎓 ScolaPro</h1>
+  <p>Plateforme de gestion scolaire</p>
+</header>
+
+<main>
+  <h2>Tableau de bord</h2>
+
+  <div class="cards">
+    <div class="card" onclick="ouvrir('eleves')">
+      <span>👨‍🎓</span>Élèves
+    </div>
+    <div class="card" onclick="ouvrir('enseignants')">
+      <span>👩‍🏫</span>Enseignants
+    </div>
+    <div class="card" onclick="messageFuture('Classes')">
+      <span>🏫</span>Classes
+    </div>
+    <div class="card" onclick="messageFuture('Notes')">
+      <span>📝</span>Notes
+    </div>
+    <div class="card" onclick="messageFuture('Absences')">
+      <span>📅</span>Absences
+    </div>
+    <div class="card" onclick="messageFuture('Paiements')">
+      <span>💰</span>Paiements
+    </div>
+  </div>
+
+  <section id="eleves" class="panel">
+    <h2>👨‍🎓 Gestion des élèves</h2>
+
+    <form id="formEleve">
+      <label for="nomEleve">Nom</label>
+      <input id="nomEleve" required>
+
+      <label for="prenomEleve">Prénom</label>
+      <input id="prenomEleve" required>
+
+      <label for="classeEleve">Classe</label>
+      <select id="classeEleve" required>
+        <option value="">Choisir une classe</option>
+        <option>CP</option>
+        <option>CE1</option>
+        <option>CE2</option>
+        <option>CM1</option>
+        <option>CM2</option>
+        <option>6e</option>
+        <option>5e</option>
+        <option>4e</option>
+        <option>3e</option>
+        <option>2nde</option>
+        <option>1ère</option>
+        <option>Terminale</option>
+      </select>
+
+      <button class="save" type="submit">Enregistrer l'élève</button>
+    </form>
+
+    <h3>Liste des élèves</h3>
+    <div id="listeEleves"></div>
+    <button class="back" onclick="accueil()">Retour à l'accueil</button>
+  </section>
+
+  <section id="enseignants" class="panel">
+    <h2>👩‍🏫 Gestion des enseignants</h2>
+
+    <form id="formEnseignant">
+      <label for="nomEnseignant">Nom</label>
+      <input id="nomEnseignant" required>
+
+      <label for="prenomEnseignant">Prénom</label>
+      <input id="prenomEnseignant" required>
+
+      <label for="telephoneEnseignant">Numéro de téléphone</label>
+      <input
+        id="telephoneEnseignant"
+        type="tel"
+        placeholder="Exemple : 077 00 00 00"
+        required
+      >
+
+      <label for="matiereEnseignant">Matière enseignée</label>
+      <select id="matiereEnseignant" required>
+        <option value="">Choisir une matière</option>
+        <option>Français</option>
+        <option>Mathématiques</option>
+        <option>Anglais</option>
+        <option>Histoire-Géographie</option>
+        <option>Sciences physiques</option>
+        <option>SVT</option>
+        <option>Philosophie</option>
+        <option>Informatique</option>
+        <option>Éducation physique et sportive</option>
+        <option>Autre</option>
+      </select>
+
+      <button class="save" type="submit">Enregistrer l'enseignant</button>
+    </form>
+
+    <h3>Liste des enseignants</h3>
+    <div id="listeEnseignants"></div>
+    <button class="back" onclick="accueil()">Retour à l'accueil</button>
+  </section>
 </main>
+
+<footer>
+  ScolaPro – Gestion scolaire simplifiée
+</footer>
+
 <script>
-let students=JSON.parse(localStorage.getItem("scolapro_students")||"[]");
-function showStudents(){
-document.getElementById("home").classList.add("hidden");
-document.getElementById("studentsPage").classList.remove("hidden");
-renderStudents();
+function lireDonnees(cle) {
+  try {
+    const donnees = JSON.parse(localStorage.getItem(cle) || "[]");
+    return Array.isArray(donnees) ? donnees : [];
+  } catch (e) {
+    return [];
+  }
 }
-function goHome(){
-document.getElementById("studentsPage").classList.add("hidden");
-document.getElementById("home").classList.remove("hidden");
+
+let eleves = lireDonnees("scolapro_students");
+let enseignants = lireDonnees("scolapro_teachers");
+
+function sauvegarder() {
+  localStorage.setItem("scolapro_students", JSON.stringify(eleves));
+  localStorage.setItem("scolapro_teachers", JSON.stringify(enseignants));
 }
-function renderStudents(){
-let list=document.getElementById("studentList");
-if(!students.length){list.textContent="Aucun élève enregistré.";return;}
-list.innerHTML="";
-students.forEach((s,i)=>{
-let div=document.createElement("div");
-div.className="student";
-let name=document.createElement("strong");
-name.textContent=s.first+" "+s.last;
-let info=document.createElement("p");
-info.textContent="Classe : "+s.classe;
-let del=document.createElement("button");
-del.className="delete";
-del.textContent="Supprimer";
-del.onclick=()=>{students.splice(i,1);save();renderStudents();};
-div.append(name,info,del);
-list.appendChild(div);
+
+function ouvrir(id) {
+  document.querySelectorAll(".panel").forEach(p => {
+    p.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+function accueil() {
+  document.querySelectorAll(".panel").forEach(p => {
+    p.classList.remove("active");
+  });
+}
+
+function messageFuture(nom) {
+  alert("La rubrique " + nom + " sera bientôt disponible dans ScolaPro.");
+}
+
+document.getElementById("formEleve").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  eleves.push({
+    nom: document.getElementById("nomEleve").value.trim(),
+    prenom: document.getElementById("prenomEleve").value.trim(),
+    classe: document.getElementById("classeEleve").value
+  });
+
+  sauvegarder();
+  this.reset();
+  afficherEleves();
+  alert("Élève enregistré avec succès !");
 });
+
+function afficherEleves() {
+  const liste = document.getElementById("listeEleves");
+  liste.innerHTML = "";
+
+  if (eleves.length === 0) {
+    liste.textContent = "Aucun élève enregistré pour le moment.";
+    liste.className = "empty";
+    return;
+  }
+
+  liste.className = "";
+
+  eleves.forEach((eleve, index) => {
+    const bloc = document.createElement("div");
+    bloc.className = "person";
+
+    const infos = document.createElement("p");
+    infos.textContent =
+      eleve.nom + " " + eleve.prenom + " – Classe : " + eleve.classe;
+
+    const bouton = document.createElement("button");
+    bouton.className = "delete";
+    bouton.textContent = "Supprimer l'élève";
+    bouton.addEventListener("click", () => supprimerEleve(index));
+
+    bloc.append(infos, bouton);
+    liste.appendChild(bloc);
+  });
 }
-function save(){
-localStorage.setItem("scolapro_students",JSON.stringify(students));
+
+function supprimerEleve(index) {
+  if (confirm("Veux-tu vraiment supprimer cet élève ?")) {
+    eleves.splice(index, 1);
+    sauvegarder();
+    afficherEleves();
+  }
 }
-document.getElementById("studentForm").addEventListener("submit",e=>{
-e.preventDefault();
-students.push({
-last:document.getElementById("lastName").value.trim(),
-first:document.getElementById("firstName").value.trim(),
-classe:document.getElementById("className").value
+
+document.getElementById("formEnseignant").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  enseignants.push({
+    nom: document.getElementById("nomEnseignant").value.trim(),
+    prenom: document.getElementById("prenomEnseignant").value.trim(),
+    telephone: document.getElementById("telephoneEnseignant").value.trim(),
+    matiere: document.getElementById("matiereEnseignant").value
+  });
+
+  sauvegarder();
+  this.reset();
+  afficherEnseignants();
+  alert("Enseignant enregistré avec succès !");
 });
-save();
-e.target.reset();
-renderStudents();
-alert("Élève enregistré !");
-});
-renderStudents();
+
+function afficherEnseignants() {
+  const liste = document.getElementById("listeEnseignants");
+  liste.innerHTML = "";
+
+  if (enseignants.length === 0) {
+    liste.textContent = "Aucun enseignant enregistré pour le moment.";
+    liste.className = "empty";
+    return;
+  }
+
+  liste.className = "";
+
+  enseignants.forEach((enseignant, index) => {
+    const bloc = document.createElement("div");
+    bloc.className = "person";
+
+    const infos = document.createElement("p");
+    infos.textContent =
+      enseignant.nom + " " + enseignant.prenom +
+      " – Téléphone : " + enseignant.telephone +
+      " – Matière : " + enseignant.matiere;
+
+    const bouton = document.createElement("button");
+    bouton.className = "delete";
+    bouton.textContent = "Supprimer l'enseignant";
+    bouton.addEventListener("click", () => supprimerEnseignant(index));
+
+    bloc.append(infos, bouton);
+    liste.appendChild(bloc);
+  });
+}
+
+function supprimerEnseignant(index) {
+  if (confirm("Veux-tu vraiment supprimer cet enseignant ?")) {
+    enseignants.splice(index, 1);
+    sauvegarder();
+    afficherEnseignants();
+  }
+}
+
+afficherEleves();
+afficherEnseignants();
 </script>
+
 </body>
 </html>
